@@ -9,11 +9,12 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-Explain how your project works
+it works very well
+i hope
 
 ## How to test
 
-Explain how to use your project
+the proof is left as an exercise to the reader
 
 ## External hardware
 
