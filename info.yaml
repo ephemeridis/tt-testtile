@@ -1,7 +1,7 @@
 
 # Tiny Tapeout project information
 project:
-  title:        "tt-testtile"                            # Project title
+  title:        "testtile"                               # Project title
   author:       "eris"                                   # Your name
   discord:      "ephemeridis"                            # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "tiny tapeout workshop placeholder"      # One line description of what your project does
