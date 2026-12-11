@@ -121,7 +121,7 @@ async def test_heater_hold_across_experiments(dut):
     dut.ui_in.value = ui(heat=3)
     await ClockCycles(dut.clk, 4)
     dut.uio_in.value = 0x00          # switch to oscillator experiment
-    dut.ui_in.value = 0x10           # osc core: en_xy, ring 0
+    dut.ui_in.value = 0x20           # osc core: enable, inverter ring 0
     await ClockCycles(dut.clk, 4)
     assert int(dut.user_project.heat_hold.value) == 3
     hdiv0 = int(dut.user_project.temp.hdiv.value)
@@ -129,9 +129,9 @@ async def test_heater_hold_across_experiments(dut):
     assert int(dut.user_project.temp.hdiv.value) != hdiv0, "heater stopped after switching"
     # oscillator measurement still works with the heater on
     gate_ns = (1 << 10) * CLK_NS
-    dut.ui_in.value = 0x10 | 0x80    # osc core: start
+    dut.ui_in.value = 0x20 | 0x80    # osc core: start
     await ClockCycles(dut.clk, 4)
-    dut.ui_in.value = 0x10
+    dut.ui_in.value = 0x20
     for _ in range(20000):
         await ClockCycles(dut.clk, 1)
         if done(dut):
