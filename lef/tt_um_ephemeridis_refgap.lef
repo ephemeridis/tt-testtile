@@ -49,6 +49,38 @@ MACRO tt_um_ephemeridis_refgap
         RECT 282.140 0.000 285.140 1.000 ;
     END
   END ua[1]
+  PIN ua[2]
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal4 ;
+        RECT 238.460 0.000 241.460 1.000 ;
+    END
+  END ua[2]
+  PIN ua[3]
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal4 ;
+        RECT 194.780 0.000 197.780 1.000 ;
+    END
+  END ua[3]
+  PIN ua[4]
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal4 ;
+        RECT 151.100 0.000 154.100 1.000 ;
+    END
+  END ua[4]
+  PIN ua[5]
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER Metal4 ;
+        RECT 107.420 0.000 110.420 1.000 ;
+    END
+  END ua[5]
   PIN ui_in[0]
     DIRECTION INPUT ;
     USE SIGNAL ;
@@ -489,11 +521,13 @@ MACRO tt_um_ephemeridis_refgap
         RECT 324.410 324.060 330.790 325.060 ;
         RECT 331.690 324.060 338.070 325.060 ;
         RECT 32.460 1.300 338.600 324.060 ;
-        RECT 32.460 0.000 281.840 1.300 ;
-        RECT 285.440 0.000 325.520 1.300 ;
-        RECT 329.120 0.000 338.600 1.300 ;
-        RECT 283.000 -0.100 284.200 0.000 ;
-        RECT 326.700 -0.100 327.900 0.000 ;
+        RECT 32.460 1.000 107.120 1.300 ;
+        RECT 110.720 1.000 150.800 1.300 ;
+        RECT 154.400 1.000 194.480 1.300 ;
+        RECT 198.080 1.000 238.160 1.300 ;
+        RECT 241.760 1.000 281.840 1.300 ;
+        RECT 285.440 1.000 325.520 1.300 ;
+        RECT 329.120 1.000 338.600 1.300 ;
   END
 END tt_um_ephemeridis_refgap
 END LIBRARY
