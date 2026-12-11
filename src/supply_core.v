@@ -7,8 +7,9 @@
  * Every clk cycle an edge is launched into tdc_line and the 64 window taps
  * are captured one interval later. The number of taps the edge reached is
  * the per-cycle code: lower supply -> slower gates -> smaller code. Over a
- * gate of 2^G cycles the core keeps min, max and sum of the codes, and
- * snapshots the last raw thermometer word into a shift register.
+ * gate of 2^G cycles the core keeps min, max and sum of the codes. When the
+ * gate closes, the capture register freezes and becomes a shift register for
+ * the last thermometer word (until the next start).
  *
  * Pins
  *   ui[2:0]  coarse prefix: 0..14 dlyb_1 cells in steps of 2
@@ -21,7 +22,7 @@
  *   uio[1:0] in:  result byte select
  *   uio[3:2] in:  gate length 2^10 / 2^14 / 2^18 / 2^22 clk cycles
  *   uio[4]   out: done
- *   uio[5]   out: raw snapshot bit 0 (serial out, tap 0 first)
+ *   uio[5]   out: snapshot bit (serial out, tap 0 first; 1 = edge reached tap)
  */
 `ifdef RTL_SIM
 `timescale 1ns / 1ps
@@ -63,9 +64,15 @@ module supply_core (
   localparam [63:0] POL = 64'h5555_5555_5555_5555;
   reg [63:0] cap;
   reg        lq;
+  reg        frozen, par;
+  wire       shift_edge;
   always @(posedge clk) begin
-    cap <= w;
-    lq  <= launch;   // value currently travelling down the line
+    if (!frozen) begin
+      cap <= w;
+      lq  <= launch;   // value currently travelling down the line
+    end else if (shift_edge) begin
+      cap <= {1'b0, cap[63:1]};
+    end
   end
   wire [63:0] hit = ~(cap ^ POL ^ {64{lq}});
 
@@ -118,12 +125,13 @@ module supply_core (
       shift_s <= {shift_s[1:0], ui_in[6]};
     end
   wire start_edge = start_s[1] & ~start_s[2];
-  wire shift_edge = shift_s[1] & ~shift_s[2];
+  assign shift_edge = shift_s[1] & ~shift_s[2];
 
   reg        busy, done;
   reg [22:0] t;
   reg [6:0]  cmin, cmax;
   reg [31:0] sum;
+  reg [6:0]  last;
   wire t_end = (gsel == 2'd0) ? t[10] :
                (gsel == 2'd1) ? t[14] :
                (gsel == 2'd2) ? t[18] : t[22];
@@ -135,7 +143,11 @@ module supply_core (
       cmin <= 7'h7F;
       cmax <= 7'd0;
       sum  <= 32'd0;
+      last <= 7'd0;
+      frozen <= 1'b0;
+      par  <= 1'b0;
     end else if (start_edge) begin
+      frozen <= 1'b0;
       busy <= 1'b1;
       done <= 1'b0;
       t    <= 23'd0;
@@ -148,28 +160,22 @@ module supply_core (
       sum <= sum + {25'd0, code};
       t   <= t + 23'd1;
       if (t_end) begin
-        busy <= 1'b0;
-        done <= 1'b1;
+        busy   <= 1'b0;
+        done   <= 1'b1;
+        last   <= code;
+        frozen <= 1'b1;
+        par    <= 1'b1;     // POL bit of tap 0
       end
+    end else if (frozen & shift_edge) begin
+      par <= ~par;
     end
 
-  // raw snapshot of the last cycle in the window, shifted out on uio[5]
-  reg [63:0] sr;
-  reg        snap_busy;
-  always @(posedge clk or negedge rst_n)
-    if (!rst_n) begin
-      sr <= 64'd0;
-      snap_busy <= 1'b0;
-    end else begin
-      snap_busy <= busy;
-      if (snap_busy & ~busy) sr <= hit;
-      else if (shift_edge) sr <= {1'b0, sr[63:1]};
-    end
+  wire sout = frozen & ~(cap[0] ^ par ^ lq);
 
   // --- readout ---------------------------------------------------------------
-  wire [31:0] result = wsel ? sum : {9'd0, code, 1'b0, cmax, 1'b0, cmin};
+  wire [31:0] result = wsel ? sum : {9'd0, last, 1'b0, cmax, 1'b0, cmin};
   assign uo_out  = result[8*bsel +: 8];
-  assign uio_out = {busy, 1'b0, sr[0], done, 4'b0000};
+  assign uio_out = {busy, 1'b0, sout, done, 4'b0000};
   assign uio_oe  = 8'b1111_0000;
 
   wire _unused = &{ena, uio_in[7:4], 1'b0};
