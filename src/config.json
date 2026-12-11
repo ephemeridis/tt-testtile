@@ -31,6 +31,8 @@
   "ERROR_ON_SYNTH_CHECKS": 0,
 
   "//": "Supply-sensor delay line: keep the cells as instantiated (the 'setup violation' is the measurement).",
+  "PNR_SDC_FILE": "dir::ringlab.sdc",
+  "SIGNOFF_SDC_FILE": "dir::ringlab.sdc",
   "RSZ_DONT_TOUCH_RX": "sup\\.line\\.(coarse|win|n\\[|p\\[)",
 
   "//": "If you need a custom clock configuration, read the following documentation first:",

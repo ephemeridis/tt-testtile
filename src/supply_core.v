@@ -74,7 +74,9 @@ module supply_core (
       cap <= {1'b0, cap[63:1]};
     end
   end
-  wire [63:0] hit = ~(cap ^ POL ^ {64{lq}});
+  // A tap the edge reached reads lq ^ POL; count x = cap ^ POL and fix up
+  // with lq once at the end (keeps lq's fan-out off the adder tree).
+  wire [63:0] x = cap ^ POL;
 
   // popcount as an adder tree
   wire [1:0] s1 [0:31];
@@ -85,7 +87,7 @@ module supply_core (
   genvar k;
   generate
     for (k = 0; k < 32; k = k + 1) begin : a1
-      assign s1[k] = hit[2*k] + hit[2*k+1];
+      assign s1[k] = x[2*k] + x[2*k+1];
     end
     for (k = 0; k < 16; k = k + 1) begin : a2
       assign s2[k] = s1[2*k] + s1[2*k+1];
@@ -101,7 +103,8 @@ module supply_core (
     end
   endgenerate
 
-  reg [6:0] code;
+  wire [6:0] pc = s5[0] + s5[1];
+  reg  [6:0] code;
   reg       en_d, en_dd;
   always @(posedge clk or negedge rst_n)
     if (!rst_n) begin
@@ -111,7 +114,7 @@ module supply_core (
     end else begin
       en_d  <= en;
       en_dd <= en_d;
-      code  <= en_dd ? s5[0] + s5[1] : 7'd0;
+      code  <= en_dd ? (lq ? pc : 7'd64 - pc) : 7'd0;
     end
 
   // --- measurement window -----------------------------------------------------
