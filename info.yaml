@@ -25,17 +25,17 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
-  ui[2]: ""
-  ui[3]: ""
+  ui[0]: "reference 0 select (one-hot)"
+  ui[1]: "reference 1 select (one-hot)"
+  ui[2]: "reference 2 select (one-hot)"
+  ui[3]: "swap comparator inputs (offset chop)"
   ui[4]: ""
   ui[5]: ""
   ui[6]: ""
-  ui[7]: ""
+  ui[7]: "DAC bitstream (PWM / delta-sigma)"
 
   # Outputs
-  uo[0]: ""
+  uo[0]: "comparator out (1: reference > DAC)"
   uo[1]: ""
   uo[2]: ""
   uo[3]: ""
