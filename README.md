@@ -12,7 +12,7 @@ This is a tile which includes a selection of **common analog components** as mod
 
 ## what is in it?
 
-In the tile, I have opted to include 3 types of **on-chip voltage references**, which can be read out via an **on-chip ADC** (see bonus content) or an **analog pin**, an **active-inductor LC oscillator**, and an **active capacitor** (capacitance multiplier).
+In the tile, I have opted to include 3 types of **on-chip voltage references**, which can be read out via an **on-chip ADC** (see bonus content) or an **analog pin**, an **active-inductor LC oscillator**, an **active capacitor** (capacitance multiplier), and a last-minute **charge pump** (more on that below).
 
 ![floorplan](docs/assets/refgap_floorplan.png)
 
@@ -23,6 +23,7 @@ In the tile, I have opted to include 3 types of **on-chip voltage references**, 
 | ZTC voltage reference                  | Classic                                                      | no BJTs, even simpler CMOS voltage reference. takes the least space but not process-independent, and susceptible to aging |
 | active-inductor LC oscillator          | gyrator-C inductor (not a spiral inductor)                   | useful for RF circuits where you dont want to fill your entire design with spiral runes. can also be tuned! |
 | capacitance multliper/active capacitor | current-mode capacitance multiplier                          | again useful for RF circuits where the capacitance required will occupy too much physical space |
+| charge pump                            | cross-coupled voltage doubler, read out through the ADC via a divider | getting more than 3.3 V out of a 3.3 V tile (~5.7 V, hopefully) without an external supply. handy for things like eFuses, and _measuring_ how high it actually goes is half the point |
 
 ![blocks](docs/assets/refgap_blocks.png)
 
@@ -50,3 +51,11 @@ see docs/info.md for pinout and the measurement procedure!
 
 ## why it may not work
 
+A lot of reasons, honestly. something something, theory can only take you so far, something.
+
+- the models are assumed to be accurate, but the BJTs were drawn with a layout generator instead of the characterised PDK cell, so the bandgap voltages may be off (but hopefully not _broken_)
+- wire resistance was not extracted, resistor mismatch is not in the models, and most of the mismatch (Monte Carlo) runs were at the typical corner only
+- latch-up, substrate coupling, and the metal fill added after the checks are all invisible to the simulator
+- the oscillator and capacitance multiplier live on small signal swings and good matching, so they are the most likely to misbehave. the oscillator buffer went through three versions in one night to get there (v4 now works at the settings where v3 did not)
+- the **charge pump** is the spiciest one. its output transistors briefly forward-bias their own well when the pump starts and stops. the analysis says it is _probably_ fine (tiny charge, guard rings, nanoseconds), but it is a shared chip, so like, _try at your own risk I guess_?
+- and, _yes_, the whole thing was designed in a single night. Having Claude in the loop is what made the verification possible in that time (thousands of Monte Carlo runs, corner sweeps, stress tests, DRC/LVS, an independent netlist review), so do with that what you will.
