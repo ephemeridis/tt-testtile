@@ -494,9 +494,9 @@ MACRO tt_um_ephemeridis_refgap
   END VGND
   OBS
       LAYER Metal1 ;
-        RECT 10.990 5.825 344.035 251.220 ;
+        RECT 10.990 5.825 344.110 251.220 ;
       LAYER Metal2 ;
-        RECT 10.960 6.320 339.020 252.220 ;
+        RECT 10.880 6.320 344.140 252.220 ;
       LAYER Metal3 ;
         RECT 1.200 6.290 339.300 317.660 ;
       LAYER Metal4 ;
