@@ -5,7 +5,7 @@
  * Speed-limit experiment.
  *
  * A tapped ring oscillator (8 lengths) clocks four toggle flip-flops whose
- * feedback paths go through 0, 4, 8 and 16 inverters. During a gate of 2^G
+ * feedback paths go through 0, 16, 32 and 56 inverters. During a gate of 2^G
  * clk cycles the frequency counter counts ring cycles, and each toggle
  * flip-flop's output is counted by its own ripple counter. A flip-flop that
  * keeps up toggles on every ring cycle, so its counter reads ceil(count / 2).
@@ -16,7 +16,7 @@
  *   ui[2:0]  ring length (tap) select
  *   ui[3]    enable ring
  *   ui[6:4]  result word: 0 = ring cycles (28 bits), 1..4 = toggle counts
- *            for 0, 4, 8, 16 inverters (16 bits)
+ *            for 0, 16, 32, 56 inverters (16 bits)
  *   ui[7]    start (rising edge)
  *   uio[1:0] in:  result byte select
  *   uio[3:2] in:  gate length 2^10 / 2^14 / 2^18 / 2^22 clk cycles
@@ -68,9 +68,9 @@ module speed_core (
   wire [3:0] tq;
   wire [15:0] tc0, tc1, tc2, tc3;
   tf_chain #(.K(0),  .DLY_NS(0.00)) t0 (.clk_in(dco), .en(gate_s), .clr(clr), .q(tq[0]));
-  tf_chain #(.K(4),  .DLY_NS(0.72)) t1 (.clk_in(dco), .en(gate_s), .clr(clr), .q(tq[1]));
-  tf_chain #(.K(8),  .DLY_NS(1.44)) t2 (.clk_in(dco), .en(gate_s), .clr(clr), .q(tq[2]));
-  tf_chain #(.K(16), .DLY_NS(2.88)) t3 (.clk_in(dco), .en(gate_s), .clr(clr), .q(tq[3]));
+  tf_chain #(.K(16), .DLY_NS(2.40)) t1 (.clk_in(dco), .en(gate_s), .clr(clr), .q(tq[1]));
+  tf_chain #(.K(32), .DLY_NS(4.80)) t2 (.clk_in(dco), .en(gate_s), .clr(clr), .q(tq[2]));
+  tf_chain #(.K(56), .DLY_NS(8.40)) t3 (.clk_in(dco), .en(gate_s), .clr(clr), .q(tq[3]));
   ripple_count #(.N(16)) c0 (.clk_in(tq[0]), .clr(clr), .count(tc0));
   ripple_count #(.N(16)) c1 (.clk_in(tq[1]), .clr(clr), .count(tc1));
   ripple_count #(.N(16)) c2 (.clk_in(tq[2]), .clr(clr), .count(tc2));

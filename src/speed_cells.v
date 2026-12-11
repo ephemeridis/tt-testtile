@@ -32,14 +32,14 @@ module dco_tapped (
   real hp;
   always @* begin
     case (tap)
-      3'd0: hp = 0.95;
-      3'd1: hp = 1.30;
-      3'd2: hp = 1.65;
-      3'd3: hp = 2.00;
-      3'd4: hp = 2.35;
-      3'd5: hp = 2.70;
-      3'd6: hp = 3.40;
-      default: hp = 4.80;
+      3'd0: hp = 1.13;
+      3'd1: hp = 2.02;
+      3'd2: hp = 2.25;
+      3'd3: hp = 2.29;
+      3'd4: hp = 2.60;
+      3'd5: hp = 3.16;
+      3'd6: hp = 3.50;
+      default: hp = 3.97;
     endcase
   end
   reg o;

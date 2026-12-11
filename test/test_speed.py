@@ -3,7 +3,7 @@
 #
 # Speed-limit experiment (uio[7:6] = 01).
 # RTL models: tapped ring half-periods per tap (ns) and toggle flip-flop
-# feedback delays of 0, 0.72, 1.44 and 2.88 ns (transport). Real flip-flops
+# feedback delays of 0, 2.40, 4.80 and 8.40 ns (transport). Real flip-flops
 # add clock-to-Q and setup time, so silicon fails at lower frequencies.
 
 import os
@@ -15,8 +15,8 @@ from cocotb.triggers import ClockCycles, Timer
 GL = os.environ.get("GATES") == "yes"
 SEL = 0x40  # uio[7:6] = 01: speed-limit experiment
 CLK_NS = 20
-TAP_HALF_NS = [0.95, 1.30, 1.65, 2.00, 2.35, 2.70, 3.40, 4.80]
-TF_DLY_NS = [0.00, 0.72, 1.44, 2.88]
+TAP_HALF_NS = [1.13, 2.02, 2.25, 2.29, 2.60, 3.16, 3.50, 3.97]  # tt SPICE
+TF_DLY_NS = [0.00, 2.40, 4.80, 8.40]
 
 
 def ui(tap=0, en=0, wsel=0, start=0):
