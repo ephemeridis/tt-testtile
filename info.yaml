@@ -36,8 +36,8 @@ pinout:
 
   # Outputs
   uo[0]: "comparator out (1: reference > DAC)"
-  uo[1]: ""
-  uo[2]: ""
+  uo[1]: "oscillator / 16"
+  uo[2]: "oscillator / 256"
   uo[3]: ""
   uo[4]: ""
   uo[5]: ""
@@ -45,12 +45,12 @@ pinout:
   uo[7]: ""
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
+  uio[0]: "oscillator enable"
+  uio[1]: "active-inductor GM bit 0 (tunes L)"
+  uio[2]: "active-inductor GM bit 1"
+  uio[3]: "negative-resistance bit 0"
+  uio[4]: "negative-resistance bit 1"
+  uio[5]: "negative-resistance bit 2"
   uio[6]: ""
   uio[7]: ""
 
