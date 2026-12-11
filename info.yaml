@@ -25,9 +25,9 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: "reference 0 select (one-hot)"
-  ui[1]: "reference 1 select (one-hot)"
-  ui[2]: "reference 2 select (one-hot)"
+  ui[0]: "bandgap 0 select (one-hot)"
+  ui[1]: "bandgap 1 select (one-hot)"
+  ui[2]: "ZTC reference select (one-hot)"
   ui[3]: "swap comparator inputs (offset chop)"
   ui[4]: ""
   ui[5]: ""
