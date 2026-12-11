@@ -11,7 +11,7 @@ project:
   tiles: "1x2"          # Valid values for analog projects: 1x2, 2x2, 3x2, 4x2
 
   # How many analog pins does your project use?
-  analog_pins: 2        # Valid values: 0 to 6
+  analog_pins: 0        # Valid values: 0 to 6
   uses_vapwr: false     # Set to true if your project uses the second analog power supply (VAPWR) in addition to VDPWR (3.3V)
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
@@ -30,8 +30,8 @@ pinout:
   ui[2]: "ZTC reference select (one-hot)"
   ui[3]: "swap comparator inputs (offset chop)"
   ui[4]: "CHOP: chopped bandgap phase (average both)"
-  ui[5]: "external input select (one-hot)"
-  ui[6]: "observe switch: selected reference to ua[1]"
+  ui[5]: "keep low"
+  ui[6]: "keep low"
   ui[7]: "DAC bitstream (PWM / delta-sigma)"
 
   # Outputs
@@ -55,8 +55,8 @@ pinout:
   uio[7]: ""
 
   # Analog pins - make sure to also set "analog_pins" above, else the pins won't be connected
-  ua[0]: "EXT: external calibration voltage into the on-chip ADC (select with ui[5])"
-  ua[1]: "VOBS: selected reference, connected only while ui[6] = 1 (use a >1 GOhm meter)"
+  ua[0]: ""
+  ua[1]: ""
   ua[2]: ""
   ua[3]: ""
   ua[4]: ""
