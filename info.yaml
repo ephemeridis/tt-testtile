@@ -11,7 +11,7 @@ project:
   tiles: "1x2"          # Valid values for analog projects: 1x2, 2x2, 3x2, 4x2
 
   # How many analog pins does your project use?
-  analog_pins: 0        # Valid values: 0 to 6
+  analog_pins: 3        # Valid values: 0 to 6
   uses_vapwr: false     # Set to true if your project uses the second analog power supply (VAPWR) in addition to VDPWR (3.3V)
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
@@ -30,34 +30,34 @@ pinout:
   ui[2]: "ZTC reference select (one-hot)"
   ui[3]: "swap comparator inputs (offset chop)"
   ui[4]: "CHOP: chopped bandgap phase (average both)"
-  ui[5]: "keep low"
-  ui[6]: "keep low"
+  ui[5]: "external input select (one-hot)"
+  ui[6]: "observe switch: selected reference to ua[1]"
   ui[7]: "DAC bitstream (PWM / delta-sigma)"
 
   # Outputs
   uo[0]: "comparator out (1: reference > DAC)"
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
+  uo[1]: "oscillator / 16"
+  uo[2]: "oscillator / 256"
+  uo[3]: "C-multiplier test: reference oscillator (enable = rst_n high)"
+  uo[4]: "C-multiplier test: multiplied oscillator (f ratio = C gain)"
   uo[5]: ""
   uo[6]: ""
   uo[7]: ""
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
+  uio[0]: "oscillator enable"
+  uio[1]: "active-inductor GM bit 0 (tunes L)"
+  uio[2]: "active-inductor GM bit 1"
+  uio[3]: "negative-resistance bit 0"
+  uio[4]: "negative-resistance bit 1"
+  uio[5]: "negative-resistance bit 2"
   uio[6]: ""
   uio[7]: ""
 
   # Analog pins - make sure to also set "analog_pins" above, else the pins won't be connected
-  ua[0]: ""
-  ua[1]: ""
-  ua[2]: ""
+  ua[0]: "EXT: external calibration voltage into the on-chip ADC (select with ui[5])"
+  ua[1]: "VOBS: selected reference, connected only while ui[6] = 1 (use a >1 GOhm meter)"
+  ua[2]: "IEXT: tuning current into the active inductor (<= 50 uA, e.g. 3.3 V via 39 kOhm)"
   ua[3]: ""
   ua[4]: ""
   ua[5]: ""
