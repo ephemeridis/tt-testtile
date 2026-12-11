@@ -56,7 +56,7 @@ pinout:
 
   # Analog pins - make sure to also set "analog_pins" above, else the pins won't be connected
   ua[0]: "EXT: external calibration voltage into the on-chip ADC (select with ui[5])"
-  ua[1]: "VOBS: selected reference, switched out when ui[6] = 1 (use a >1 GOhm meter)"
+  ua[1]: "VOBS: selected reference, connected only while ui[6] = 1 (use a >1 GOhm meter)"
   ua[2]: ""
   ua[3]: ""
   ua[4]: ""
