@@ -18,9 +18,9 @@ In the tile, I have opted to include 3 types of **on-chip voltage references**, 
 
 | unit                                   | what it is                                                   | why though                                                   |
 | -------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| bandgap voltage reference              | Op-amp-less (poor-man's) BJT bandgap voltage reference       | small simple way to get a _somewhat_ temperature stable voltage from BJTs |
-| chopped bandgap voltage reference      | Less shitty (hopefully) op-amp-less bandgap reference using digital chopper compensation | no op-amp is not great since the mismatch betweeen the BJT currents will reduce the stability, so this is a digital compensation method to reclaim some accuracy |
-| ZTC voltage reference                  | Classic                                                      | no BJTs, even simpler CMOS voltage reference. takes the least space but its not super temperature stable |
+| bandgap voltage reference              | Op-amp-less (poor-man's) BJT bandgap voltage reference       | small simple way to get a _somewhat_ temperature stable voltage from BJTs with an NMOS pair substituting for the op-amp |
+| chopped bandgap voltage reference      | Less shitty (hopefully) op-amp-less bandgap reference using digital chopper compensation | no op-amp is not great since the mismatch betweeen the BJT currents (due to the NMOS pair substituting for the op-amp) will reduce the stability, so this is a digital compensation method to reclaim some accuracy |
+| ZTC voltage reference                  | Classic                                                      | no BJTs, even simpler CMOS voltage reference. takes the least space but not process-independent, and susceptible to aging |
 | active-inductor LC oscillator          | gyrator-C inductor (not a spiral inductor)                   | useful for RF circuits where you dont want to fill your entire design with spiral runes. can also be tuned! |
 | capacitance multliper/active capacitor | current-mode capacitance multiplier                          | again useful for RF circuits where the capacitance required will occupy too much physical space |
 
