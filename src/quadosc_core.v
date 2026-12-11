@@ -2,10 +2,11 @@
  * Copyright (c) 2026
  * SPDX-License-Identifier: Apache-2.0
  *
- * Ring-oscillator characterisation: two designs, three copies each, so the
- * jitter of each ring can be separated without a reference (three-cornered hat).
- *   type 0: A0..A2  NAND2 + 20 x inv_1
- *   type 1: B0..B2  21 x nand2_1
+ * Ring-oscillator characterisation: two designs, four copies each, so the
+ * jitter of each ring can be separated without a reference (N-cornered hat,
+ * 6 pairs per type).
+ *   type 0: A0..A3  NAND2 + 20 x inv_1
+ *   type 1: B0..B3  21 x nand2_1
  *
  * Modes
  *   freq (ui[6] = 0): count cycles of ring X over a gate of 2^G clk cycles
@@ -13,7 +14,7 @@
  *
  * Pins
  *   ui[1:0]  X index (counted / sampled ring)
- *   ui[3:2]  Y index (sampling ring, beat mode); 3 = run all three rings of the type
+ *   ui[3:2]  Y index (sampling ring, beat mode); X = Y runs all four rings of the type
  *   ui[4]    ring type
  *   ui[5]    enable
  *   ui[6]    mode: 0 = frequency, 1 = beat
@@ -53,26 +54,28 @@ module quadosc_core (
   wire [1:0] gsel = uio_in[3:2];
 
   // --- ring enables (all off in reset) ---------------------------------------
-  wire [2:0] pick;
+  wire [3:0] pick;
   genvar k;
   generate
-    for (k = 0; k < 3; k = k + 1) begin : ens
-      assign pick[k] = rst_n & en_on & ((xsel == k) | (ysel == k) | (ysel == 2'd3));
+    for (k = 0; k < 4; k = k + 1) begin : ens
+      assign pick[k] = rst_n & en_on & ((xsel == k) | (ysel == k) | (xsel == ysel));
     end
   endgenerate
-  wire [2:0] en_a = rtype ? 3'b000 : pick;
-  wire [2:0] en_b = rtype ? pick : 3'b000;
+  wire [3:0] en_a = rtype ? 4'b0000 : pick;
+  wire [3:0] en_b = rtype ? pick : 4'b0000;
 
-  // --- the six rings -----------------------------------------------------------
-  wire [2:0] ra, rb;
+  // --- the eight rings ---------------------------------------------------------
+  wire [3:0] ra, rb;
   ring_inv21  #(.HALF_NS(3.70)) ro_a0 (.en(en_a[0]), .out(ra[0]));
   ring_inv21  #(.HALF_NS(3.72)) ro_a1 (.en(en_a[1]), .out(ra[1]));
   ring_inv21  #(.HALF_NS(3.74)) ro_a2 (.en(en_a[2]), .out(ra[2]));
+  ring_inv21  #(.HALF_NS(3.76)) ro_a3 (.en(en_a[3]), .out(ra[3]));
   ring_nand21 #(.HALF_NS(4.90)) ro_b0 (.en(en_b[0]), .out(rb[0]));
   ring_nand21 #(.HALF_NS(4.95)) ro_b1 (.en(en_b[1]), .out(rb[1]));
   ring_nand21 #(.HALF_NS(5.00)) ro_b2 (.en(en_b[2]), .out(rb[2]));
+  ring_nand21 #(.HALF_NS(5.05)) ro_b3 (.en(en_b[3]), .out(rb[3]));
 
-  wire [3:0] ro = rtype ? {1'b0, rb} : {1'b0, ra};
+  wire [3:0] ro = rtype ? rb : ra;
   wire sig_x = ro[xsel];
   wire sig_y = ro[ysel];
 

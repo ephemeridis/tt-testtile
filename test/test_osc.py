@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 # RTL tests use behavioural ring models (RTL_SIM) with known half-periods:
-#   A0..A2 3.70/3.72/3.74 ns, B0..B2 4.90/4.95/5.00 ns
+#   A0..A3 3.70/3.72/3.74/3.76 ns, B0..B3 4.90/4.95/5.00/5.05 ns
 # Gate-level tests never enable a ring (zero-delay rings would hang the
 # simulator); they check reset state and the measurement sequencer only.
 
@@ -15,7 +15,7 @@ from cocotb.triggers import ClockCycles, Timer
 GL = os.environ.get("GATES") == "yes"
 SEL = 0x00  # uio[7]: experiment select
 CLK_NS = 20
-HALF_NS = [[3.70, 3.72, 3.74], [4.90, 4.95, 5.00]]
+HALF_NS = [[3.70, 3.72, 3.74, 3.76], [4.90, 4.95, 5.00, 5.05]]
 
 
 def ui(xsel=0, ysel=0, rtype=0, en=0, beat=0, start=0):
@@ -77,7 +77,7 @@ async def test_frequency_mode(dut):
     await reset(dut)
     gate_ns = (1 << 10) * CLK_NS
     for t in range(2):
-        for r in range(3):
+        for r in range(4):
             expected = gate_ns / (2 * HALF_NS[t][r])
             val = await measure(dut, ui(xsel=r, rtype=t, en=1), gsel=0)
             dut._log.info(f"ring {'AB'[t]}{r}: count {val}, expected ~{expected:.1f}")
@@ -130,10 +130,10 @@ async def test_scope_divider(dut):
 
 @cocotb.test(skip=GL)
 async def test_three_cornered_pairs(dut):
-    """All three beat pairs of the B rings give the expected beat periods."""
+    """All six beat pairs of the B rings give the expected beat periods."""
     await reset(dut)
     f = [1 / (2 * h) for h in HALF_NS[1]]
-    for x, y in [(0, 1), (1, 2), (0, 2)]:
+    for x, y in [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]:
         cfg = ui(xsel=x, ysel=y, rtype=1, en=1, beat=1)
         dut.ui_in.value = cfg
         await Timer(5000, unit="ns")
@@ -145,12 +145,12 @@ async def test_three_cornered_pairs(dut):
 
 @cocotb.test(skip=GL)
 async def test_run_all_of_type(dut):
-    """Y index 3 runs all three rings of the selected type, and only those."""
+    """X = Y runs all four rings of the selected type, and only those."""
     await reset(dut)
-    dut.ui_in.value = ui(xsel=0, ysel=3, rtype=0, en=1)
+    dut.ui_in.value = ui(xsel=1, ysel=1, rtype=0, en=1)
     await ClockCycles(dut.clk, 2)
-    assert int(dut.user_project.osc.en_a.value) == 0b111
+    assert int(dut.user_project.osc.en_a.value) == 0b1111
     assert int(dut.user_project.osc.en_b.value) == 0
     gate_ns = (1 << 10) * CLK_NS
-    val = await measure(dut, ui(xsel=1, ysel=3, rtype=0, en=1))
+    val = await measure(dut, ui(xsel=1, ysel=1, rtype=0, en=1))
     assert abs(val - gate_ns / (2 * HALF_NS[0][1])) <= 3

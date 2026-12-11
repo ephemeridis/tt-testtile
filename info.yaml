@@ -35,7 +35,7 @@ pinout:
   ui[0]: "osc: X index 0 / temp: sensor sel 0 / speed: tap 0 / sup: prefix 0"
   ui[1]: "osc: X index 1 / temp: sensor sel 1 / speed: tap 1 / sup: prefix 1"
   ui[2]: "osc: Y index 0 / temp: enable sensor / speed: tap 2 / sup: prefix 2"
-  ui[3]: "osc: Y index 1 (3 = all of type) / temp: heater bit 0 / speed: enable ring / sup: enable"
+  ui[3]: "osc: Y index 1 (X = Y: all four of type) / temp: heater bit 0 / speed: enable ring / sup: enable"
   ui[4]: "osc: ring type (inverter, NAND) / temp: heater bit 1 / speed: word 0 / sup: half-period interval"
   ui[5]: "osc: enable / temp: enable all sensors / speed: word 1 / sup: word select"
   ui[6]: "osc: mode (0 frequency, 1 beat) / speed: word 2 / sup: shift"
