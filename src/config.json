@@ -30,6 +30,9 @@
   "//": "Ring oscillators are intentional combinational loops: report them, don't stop the flow.",
   "ERROR_ON_SYNTH_CHECKS": 0,
 
+  "//": "Supply-sensor delay line: keep the cells as instantiated (the 'setup violation' is the measurement).",
+  "RSZ_DONT_TOUCH_RX": "sup\\.line\\.",
+
   "//": "If you need a custom clock configuration, read the following documentation first:",
   "//": "https://tinytapeout.com/faq/#how-can-i-map-an-additional-external-clock-to-one-of-the-gpios",
   "CLOCK_PORT": "clk",

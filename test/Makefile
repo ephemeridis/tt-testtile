@@ -6,7 +6,7 @@ SIM ?= icarus
 FST ?= -fst # Use more efficient FST format
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = project.v quadosc_core.v tempsense_core.v speed_core.v speed_cells.v ring_cells.v freq_counter.v beat_meter.v
+PROJECT_SOURCES = project.v quadosc_core.v tempsense_core.v speed_core.v speed_cells.v ring_cells.v freq_counter.v beat_meter.v supply_core.v tdc_line.v
 
 ifneq ($(GATES),yes)
 COMPILE_ARGS    += -DRTL_SIM
@@ -40,7 +40,7 @@ VERILOG_SOURCES += $(PWD)/tb.v
 TOPLEVEL = tb
 
 # List test modules to run, separated by commas and without the .py suffix:
-COCOTB_TEST_MODULES = test_osc,test_temp,test_speed
+COCOTB_TEST_MODULES = test_osc,test_temp,test_speed,test_supply
 
 # include cocotb's make rules to take care of the simulator setup
 include $(shell cocotb-config --makefiles)/Makefile.sim
