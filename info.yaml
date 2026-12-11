@@ -27,7 +27,7 @@ pinout:
   # Inputs
   ui[0]: "bandgap 0 select (one-hot)"
   ui[1]: "chopped bandgap select (one-hot)"
-  ui[2]: "bandgap 2 select (one-hot)"
+  ui[2]: "ZTC reference select (one-hot)"
   ui[3]: "swap comparator inputs (offset chop)"
   ui[4]: "CHOP: chopped bandgap phase (average both)"
   ui[5]: "external input select (one-hot)"
