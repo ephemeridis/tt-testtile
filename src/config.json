@@ -31,7 +31,7 @@
   "ERROR_ON_SYNTH_CHECKS": 0,
 
   "//": "Supply-sensor delay line: keep the cells as instantiated (the 'setup violation' is the measurement).",
-  "RSZ_DONT_TOUCH_RX": "sup\\.line\\.",
+  "RSZ_DONT_TOUCH_RX": "sup\\.line\\.(coarse|win|n\\[|p\\[)",
 
   "//": "If you need a custom clock configuration, read the following documentation first:",
   "//": "https://tinytapeout.com/faq/#how-can-i-map-an-additional-external-clock-to-one-of-the-gpios",
