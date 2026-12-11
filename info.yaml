@@ -51,8 +51,8 @@ pinout:
   uio[3]: "negative-resistance bit 0"
   uio[4]: "negative-resistance bit 1"
   uio[5]: "negative-resistance bit 2"
-  uio[6]: ""
-  uio[7]: ""
+  uio[6]: "PCLK: charge pump clock, 5-20 MHz (keep low unless testing the pump)"
+  uio[7]: "PSEL: read-out channel 2 source, 0 = ZTC, 1 = charge pump output / 5"
 
   # Analog pins - make sure to also set "analog_pins" above, else the pins won't be connected
   ua[0]: "EXT: external calibration voltage into the on-chip ADC (select with ui[5])"
