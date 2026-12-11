@@ -35,7 +35,7 @@ module tdc_line #(
   assign p[0] = in;
   genvar i;
   generate
-    for (i = 1; i <= 14; i = i + 1) begin : pre
+    for (i = 1; i <= 14; i = i + 1) begin : coarse
       (* keep *) gf180mcu_fd_sc_mcu7t5v0__dlyb_1 d (.I(p[i-1]), .Z(p[i]));
     end
   endgenerate
