@@ -20,8 +20,9 @@
 // ---------------------------------------------------------------------------
 // Tapped ring: NAND2 enable + inverter chain, feedback taken after
 // 2, 4, 6, 8, 10, 12, 16 or 24 inverters (always an odd number of inversions).
-// The output is buffered by its own inverter so the clock load sits outside
-// the loop.
+// The output is buffered outside the loop: inv_2 keeps the loop load small,
+// clkinv_8 drives the flip-flop clocks (an inv_2 alone could not reach full
+// swing at the fastest tap).
 module dco_tapped (
     input  wire       en,
     input  wire [2:0] tap,
@@ -71,7 +72,9 @@ module dco_tapped (
       (* keep *) gf180mcu_fd_sc_mcu7t5v0__inv_1 g (.I(n[i-1]), .ZN(n[i]));
     end
   endgenerate
-  (* keep *) gf180mcu_fd_sc_mcu7t5v0__inv_2 ob (.I(n[0]), .ZN(out));
+  wire ob_n;
+  (* keep *) gf180mcu_fd_sc_mcu7t5v0__inv_2 ob (.I(n[0]), .ZN(ob_n));
+  (* keep *) gf180mcu_fd_sc_mcu7t5v0__clkinv_8 ob2 (.I(ob_n), .ZN(out));
 `endif
 endmodule
 
